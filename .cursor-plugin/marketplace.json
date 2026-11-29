@@ -6,7 +6,7 @@
   "plugins": [
     {
       "name": "selfping",
-      "source": "./plugins/selfping",
+      "source": "./plugins/cursor-selfping",
       "description": "Text your own phone from your coding agent."
     }
   ]

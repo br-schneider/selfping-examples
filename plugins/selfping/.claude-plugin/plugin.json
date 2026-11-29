@@ -1,6 +1,6 @@
 {
   "name": "selfping",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Text your own phone when a coding task finishes or needs your attention.",
   "homepage": "https://www.selfping.com",
   "userConfig": {
