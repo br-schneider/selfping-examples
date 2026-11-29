@@ -1,0 +1,13 @@
+{
+  "name": "selfping-tools",
+  "owner": {
+    "name": "SelfPing"
+  },
+  "plugins": [
+    {
+      "name": "selfping",
+      "source": "./plugins/selfping",
+      "description": "Text your own phone from your coding agent."
+    }
+  ]
+}
