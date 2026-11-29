@@ -1,0 +1,29 @@
+{
+  "name": "selfping",
+  "version": "1.0.0",
+  "description": "Text your own phone when a coding task finishes or needs your attention.",
+  "homepage": "https://www.selfping.com",
+  "userConfig": {
+    "api_key": {
+      "type": "string",
+      "title": "SelfPing API key",
+      "description": "Use your existing key from https://www.selfping.com/dashboard.",
+      "sensitive": true,
+      "required": true
+    }
+  },
+  "mcpServers": {
+    "selfping": {
+      "type": "http",
+      "url": "https://www.selfping.com/api/mcp",
+      "headers": {
+        "Authorization": "Bearer ${user_config.api_key}"
+      }
+    }
+  },
+  "author": {
+    "name": "SelfPing"
+  },
+  "icon": "./assets/icon.png",
+  "privacyPolicyUrl": "https://www.selfping.com/privacy"
+}

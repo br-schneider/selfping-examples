@@ -1,0 +1,22 @@
+{
+  "name": "selfping",
+  "version": "1.0.0",
+  "description": "Text your own phone when a coding task finishes or needs your attention.",
+  "homepage": "https://www.selfping.com",
+  "variables": {
+    "type": "object",
+    "properties": {
+      "SELFPING_API_KEY": {
+        "type": "string",
+        "title": "SelfPing API key",
+        "description": "Use your existing key from https://www.selfping.com/dashboard."
+      }
+    },
+    "required": [
+      "SELFPING_API_KEY"
+    ]
+  },
+  "author": {
+    "name": "SelfPing"
+  }
+}
