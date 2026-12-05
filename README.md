@@ -28,6 +28,17 @@ The second command intentionally exits with status 1 and prints the failure aler
 
 The [Python and Linux cron guide](https://www.selfping.com/recipes/python-cron-alert) includes scheduling, environment setup, and troubleshooting. This repository adds the dry-run default; set `SELFPING_SEND=1` in the cron environment only when you want real alerts.
 
+## Use a package instead
+
+If you would rather install something than copy a helper, the same API ships as packages. Both include a `selfping` command, so `selfping run -- pytest` texts you when a command ends.
+
+```bash
+pip install selfping
+npm install selfping
+```
+
+See [selfping on PyPI](https://pypi.org/project/selfping/) and [selfping on npm](https://www.npmjs.com/package/selfping). Unlike the examples here, the packages send for real as soon as a key is set.
+
 ## Enable real sends
 
 Sign in at [selfping.com/login](https://www.selfping.com/login), get your key from the dashboard, and set it in your server environment:
@@ -43,6 +54,19 @@ Replace the placeholder before running. This sends one real text and uses one cr
 An accepted API request is not proof of delivery. Check final delivery on your SelfPing dashboard. The examples use bounded HTTP timeouts without automatic retries. Check delivery before retrying an unconfirmed request.
 
 ## GitHub Actions deployment alerts
+
+The shortest route is the [SelfPing text alert](https://github.com/marketplace/actions/selfping-text-alert) action. Add your key as an Actions secret named `SELFPING_API_KEY`, then add this step after your deployment steps:
+
+```yaml
+- name: Text me if the deploy failed
+  if: failure()
+  uses: br-schneider/selfping-action@v1
+  with:
+    api-key: ${{ secrets.SELFPING_API_KEY }}
+    message: "Deploy failed on ${{ github.ref_name }}"
+```
+
+A text that cannot be sent shows as a warning and the step still passes. To preview the message without sending anything, use the dry-run example instead:
 
 Copy the step in `examples/deploy-failure.yml` into your existing deployment job, after its deployment steps. It previews the failure message by default. To send a real alert, set its `SELFPING_SEND` value to `"1"` and add your own Actions secret named `SELFPING_API_KEY`. Keep the example files and `lib/notify.mjs` in that repository.
 
