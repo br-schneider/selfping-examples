@@ -1,6 +1,6 @@
 {
   "name": "selfping",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Text your own phone when a coding task finishes or needs your attention.",
   "homepage": "https://www.selfping.com",
   "userConfig": {
@@ -24,6 +24,6 @@
   "author": {
     "name": "SelfPing"
   },
-  "icon": "./assets/icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "privacyPolicyUrl": "https://www.selfping.com/privacy"
 }
