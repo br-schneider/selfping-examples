@@ -2,7 +2,22 @@
 
 Send an SMS to your own verified phone when an app, script, or AI agent needs you. SelfPing has one send endpoint, one key, and no recipient field. Your key can only text the phone that created it.
 
-These examples run without extra packages and default to dry runs. Running the commands below makes no SMS request and consumes no credits.
+The previews run offline without extra packages, an API key or credits.
+
+## Get a daily reminder until you reply DONE
+
+Preview the same reminders in Python 3.10+ or Node.js 22+.
+
+```bash
+python3 examples/reminders.py
+node examples/reminders.mjs
+```
+
+Edit the tasks at the top of [the Python example](examples/reminders.py) or [the Node.js example](examples/reminders.mjs). Give each task a fresh uppercase code. Reply `DONE A1` to retire just that task or `SNOOZE B2` to skip its next run. A plain `DONE` leaves both alone.
+
+For real reminders, choose one script. Install its package with `python3 -m pip install -U selfping` or `npm install --no-save selfping`. Set `SELFPING_API_KEY` privately and add `--send` to the matching command above. Only that flag enables live reminders. Each open task can use one text per day.
+
+[Schedule a single daily run](https://www.selfping.com/recipes/repeat-reminders) on a machine that stays on. Replies take effect on the next run. Keep the local `examples/reminders.json` file between runs and prevent overlap. Both versions use that file, so stick to one. Each attempt is saved before sending to avoid a duplicate if a request times out.
 
 ## Try an app notification
 
@@ -39,7 +54,7 @@ npm install selfping
 
 See [selfping on PyPI](https://pypi.org/project/selfping/) and [selfping on npm](https://www.npmjs.com/package/selfping). Unlike the examples here, the packages send for real as soon as a key is set.
 
-## Enable real sends
+## Enable real sends for app and job alerts
 
 Sign in at [selfping.com/login](https://www.selfping.com/login), get your key from the dashboard, and set it in your server environment:
 
@@ -76,7 +91,7 @@ This observes failures in that Actions job, not a separate hosting provider's Gi
 
 Follow the [agent setup guide](https://www.selfping.com/agents) for Claude Code, Cursor, Codex, or another remote MCP client. `examples/mcp.json` shows the connection shape with a placeholder key.
 
-The remote server exposes `send_ping` and `get_replies`. Tool discovery is public; tool use requires your bearer key. A user can reply to a question by SMS, and the agent can fetch it with `get_replies({since})`. Reading replies costs no credits. Replies are account-scoped, retained for 30 days, and reads return up to 20 oldest-first rows. Reading does not mark them as read. Avoid overlapping questions and do not guess which task an ambiguous reply belongs to.
+The remote server exposes `send_ping` and `get_replies`. Tool discovery is public; tool use requires your bearer key. A user can reply to a question by SMS, and the agent can fetch it with `get_replies({since})`. Reading replies costs no credits. Replies are account-scoped, kept until you request deletion, and reads return up to 20 oldest-first rows. Reading does not mark them as read. Avoid overlapping questions and do not guess which task an ambiguous reply belongs to.
 
 ## Check the examples
 
