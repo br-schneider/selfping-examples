@@ -2,10 +2,18 @@
 
 Ask your agent to text your phone when a specific task finishes. For example, “Run the test suite and text me the result.” Sending a text uses a SelfPing credit.
 
-In Claude Code, run `/plugin install selfping --marketplace br-schneider/selfping-examples`.
+## Connect once
 
-Connect your existing [SelfPing API key](https://www.selfping.com/dashboard) in the plugin configuration. Claude Code prompts for the key when you enable the plugin. The plugin connects directly to SelfPing and only sends texts to the phone linked to your key.
+[Add SelfPing to Claude](https://claude.ai/customize/plugins/id/bffcd03e-eef2-419c-9aa1-b164b1fd8b25%40anthropic-plugin-directory?via=directory). Choose Add, then enter your [SelfPing API key](https://www.selfping.com/dashboard) in the plugin settings. Your key can only text the phone that created it. Keep it out of chat.
 
-To check the connection without using a credit, open the client's MCP tools list and look for send_ping. Listing the tools does not send a text.
+To install from Claude Code instead, run this inside Claude Code and enter your key when prompted.
+
+```text
+/plugin install selfping --marketplace br-schneider/selfping-examples
+```
+
+## Check the connection
+
+Open the MCP tools list and look for `send_ping` and `get_replies`. In Claude Code, run `/mcp`. Checking the list uses no credits.
 
 [Privacy](https://www.selfping.com/privacy)

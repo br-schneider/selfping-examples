@@ -4,6 +4,12 @@ Send an SMS to your own verified phone when an app, script, or AI agent needs yo
 
 The previews run offline without extra packages, an API key or credits.
 
+## Add SelfPing to Claude
+
+[Open SelfPing in the Claude directory](https://claude.ai/customize/plugins/id/bffcd03e-eef2-419c-9aa1-b164b1fd8b25%40anthropic-plugin-directory?via=directory) and choose Add. Enter your [SelfPing API key](https://www.selfping.com/dashboard) in the plugin settings. Keep it out of chat.
+
+See [Claude Code setup](plugins/selfping/README.md) for the terminal command and a connection check that uses no credits.
+
 ## Get a daily reminder until you reply DONE
 
 Preview the same reminders in Python 3.10+ or Node.js 22+.
