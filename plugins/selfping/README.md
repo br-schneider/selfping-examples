@@ -4,7 +4,9 @@ Ask your agent to text your phone when a specific task finishes. For example, â€
 
 ## Connect once
 
-[Add SelfPing to Claude](https://claude.ai/customize/plugins/id/bffcd03e-eef2-419c-9aa1-b164b1fd8b25%40anthropic-plugin-directory?via=directory). Choose Add, then enter your [SelfPing API key](https://www.selfping.com/dashboard) in the plugin settings. Your key can only text the phone that created it. Keep it out of chat.
+[Add SelfPing to Claude](https://claude.ai/customize/plugins/id/bffcd03e-eef2-419c-9aa1-b164b1fd8b25%40anthropic-plugin-directory?via=directory). Choose Add, then enter your [SelfPing API key](https://www.selfping.com/dashboard) in the plugin settings. Keep the key out of chat.
+
+SelfPing operates `www.selfping.com`. The plugin sends your API key only to `https://www.selfping.com/api/mcp` to send texts to your own phone and read replies from that phone.
 
 To install from Claude Code instead, run this inside Claude Code and enter your key when prompted.
 
