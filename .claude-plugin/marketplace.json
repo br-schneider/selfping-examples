@@ -7,7 +7,7 @@
     {
       "name": "selfping",
       "source": "./plugins/selfping",
-      "description": "Text your own phone from your coding agent."
+      "description": "Send and receive text messages with Claude. Get notified when tasks finish, receive important alerts, and reply directly from your phone."
     }
   ],
   "metadata": {
