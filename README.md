@@ -6,7 +6,7 @@ The previews run offline without extra packages, an API key or credits.
 
 ## Add SelfPing to Claude
 
-[Open SelfPing in the Claude directory](https://claude.ai/customize/plugins/id/bffcd03e-eef2-419c-9aa1-b164b1fd8b25%40anthropic-plugin-directory?via=directory) and choose Add. Enter your [SelfPing API key](https://www.selfping.com/dashboard) in the plugin settings. Keep it out of chat.
+[Open SelfPing in the Claude directory](https://claude.ai/customize/plugins/id/bffcd03e-eef2-419c-9aa1-b164b1fd8b25%40anthropic-plugin-directory?via=directory) and choose Add. Enter your [SelfPing API key](https://www.selfping.com/dashboard?utm_source=github_examples&utm_medium=owned) in the plugin settings. Keep it out of chat.
 
 See [Claude Code setup](plugins/selfping/README.md) for the terminal command and a connection check that uses no credits.
 
@@ -62,7 +62,7 @@ See [selfping on PyPI](https://pypi.org/project/selfping/) and [selfping on npm]
 
 ## Enable real sends for app and job alerts
 
-Sign in at [selfping.com/login](https://www.selfping.com/login), get your key from the dashboard, and set it in your server environment:
+Sign in at [selfping.com/login](https://www.selfping.com/login?utm_source=github_examples&utm_medium=owned), get your key from the dashboard, and set it in your server environment:
 
 ```bash
 export SELFPING_API_KEY="sp_your_api_key"
