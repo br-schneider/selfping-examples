@@ -59,6 +59,14 @@ for (const [status, code, keyRejected, definitelyNotSent, worthRetrying] of [
   });
 }
 
+test("refuses a badly pasted key without contacting SelfPing", async () => {
+  const fetch = answer(200, {});
+  const error = await createClient({ apiKey: "sp_te\nst", fetch }).send("hi").catch((e) => e);
+
+  assert.deepEqual([error.keyRejected, error.definitelyNotSent, error.worthRetrying], [true, true, false]);
+  assert.equal(fetch.requests.length, 0);
+});
+
 test("only calls a dropped connection unsent when SelfPing was never reached", async () => {
   const failing = (code) => withFetch(async () => { throw new TypeError("fetch failed", { cause: { code } }); });
 

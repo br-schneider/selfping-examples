@@ -13,9 +13,11 @@ import { createComputedAccountStatusAdapter, createDefaultChannelRuntimeState } 
 import { sanitizeAssistantVisibleText, stripMarkdown } from "openclaw/plugin-sdk/text-chunking";
 import { collectRuntimeConfigAssignments, secretTargetRegistryEntries } from "../secret-contract-api.js";
 import {
+  forgetAccount,
   inspectAccount,
   isConfigured,
   listAccountIds,
+  replyLimit,
   resolveAccount,
   saveApiKey,
 } from "./account.js";
@@ -220,6 +222,7 @@ export const selfpingPlugin = createChatChannelPlugin({
       resolveAccount,
       inspectAccount,
       defaultAccountId: () => ACCOUNT,
+      deleteAccount: forgetAccount,
       isConfigured,
       unconfiguredReason: () => NO_KEY,
       describeAccount: (account) => ({
@@ -270,12 +273,12 @@ export const selfpingPlugin = createChatChannelPlugin({
     }),
     secrets: { secretTargetRegistryEntries, collectRuntimeConfigAssignments },
     agentPrompt: {
-      inboundFormattingHints: () => ({
+      inboundFormattingHints: ({ cfg }) => ({
         text_markup: "plain text",
         rules: [
           "This is a text message on a phone. Answer in under 300 characters, lead with the answer, and skip markdown, tables and emoji.",
           "Every reply uses one of the texts in the owner's plan. Send one complete message instead of several.",
-          "A reply that is too long is cut and ends with (reply \"more\"). If the owner texts \"more\", continue from where the text was cut.",
+          `A reply over ${replyLimit(cfg)} characters is cut there and ends with (reply "more"). If the owner texts "more", they saw only that first part of your last answer, so continue from there without repeating it.`,
         ],
       }),
       messageToolHints: () => [

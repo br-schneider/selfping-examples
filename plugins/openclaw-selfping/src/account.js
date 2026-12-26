@@ -19,10 +19,12 @@ function readAccount(cfg, mode) {
       accountId: ACCOUNT,
       enabled: config.enabled !== false,
       apiKey: (key.value ?? "").trim(),
-      maxChars: config.maxChars ?? DEFAULT_MAX_CHARS,
+      maxChars: replyLimit(cfg),
     },
   };
 }
+
+export const replyLimit = (cfg) => section(cfg).maxChars ?? DEFAULT_MAX_CHARS;
 
 export const resolveAccount = (cfg) => readAccount(cfg, "strict").account;
 
@@ -42,6 +44,12 @@ export function inspectAccount(cfg) {
     configured: keyStatus !== "missing",
     tokenStatus: keyStatus,
   };
+}
+
+export function forgetAccount({ cfg }) {
+  const { [CHANNEL]: _removed, ...channels } = cfg.channels ?? {};
+
+  return { ...cfg, channels };
 }
 
 export function saveApiKey({ cfg, input }) {

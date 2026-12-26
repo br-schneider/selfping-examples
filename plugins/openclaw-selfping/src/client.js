@@ -2,6 +2,7 @@ const ORIGIN = "https://www.selfping.com";
 const TIMEOUT_MS = 15000;
 const USER_AGENT = "selfping-openclaw/1.0.0";
 const UNREACHABLE = new Set(["ECONNREFUSED", "ENOTFOUND", "EAI_AGAIN"]);
+const TYPEABLE = /^[\x21-\x7e]+$/;
 const DEAD_KEY = new Set(["missing_key", "invalid_key", "no_phone"]);
 
 export class SelfPingError extends Error {
@@ -19,7 +20,7 @@ export class SelfPingError extends Error {
   }
 
   get definitelyNotSent() {
-    return this.code === "unreachable" || this.code === "delivery_failed" || (this.status >= 400 && this.status < 500);
+    return this.keyRejected || this.code === "unreachable" || this.code === "delivery_failed" || (this.status >= 400 && this.status < 500);
   }
 
   get worthRetrying() {
@@ -35,6 +36,10 @@ function retryAfterSeconds(value) {
 
 export function createClient({ apiKey, fetch: request = globalThis.fetch }) {
   async function call(path, { operation, signal, ...init }) {
+    if (!TYPEABLE.test(apiKey)) {
+      throw new SelfPingError("That API key has a space, line break or unusual character in it.", { code: "invalid_key" });
+    }
+
     const timeout = AbortSignal.timeout(TIMEOUT_MS);
     let response;
     let body;
@@ -42,6 +47,7 @@ export function createClient({ apiKey, fetch: request = globalThis.fetch }) {
     try {
       response = await request(`${ORIGIN}${path}`, {
         ...init,
+        redirect: "error",
         headers: {
           ...init.headers,
           Authorization: `Bearer ${apiKey}`,

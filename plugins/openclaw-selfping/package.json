@@ -72,6 +72,13 @@
             }
           }
         ]
+      },
+      "configuredState": {
+        "env": {
+          "allOf": [
+            "SELFPING_API_KEY"
+          ]
+        }
       }
     },
     "compat": {
@@ -81,8 +88,8 @@
       "openclawVersion": "2026.12.21"
     },
     "install": {
-      "npmSpec": "openclaw-selfping",
-      "defaultChoice": "npm",
+      "clawhubSpec": "clawhub:openclaw-selfping",
+      "defaultChoice": "clawhub",
       "minHostVersion": ">=2026.12.21"
     }
   }

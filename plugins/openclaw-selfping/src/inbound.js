@@ -88,6 +88,7 @@ export async function dispatchReply({ cfg, channelRuntime, reply, receivedAt, tu
             ? { kind: "text-slash", body: input.textForCommands, authorized }
             : undefined,
         }),
+        replyOptions: { disableBlockStreaming: true, suppressToolProgressMessages: true },
         delivery: {
           durable: () => ({ to: OWNER }),
           deliver: async ({ text }) => {
