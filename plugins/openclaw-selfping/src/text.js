@@ -48,7 +48,8 @@ function spellOutEmoji(text) {
 
   const spelled = whole
     .replace(EMOJI, (match, offset) => {
-      const sign = SIGNS.find(([pattern]) => pattern.test(match))?.[1] ?? "";
+      const signs = Array.from(match, (character) => SIGNS.find(([pattern]) => pattern.test(character))?.[1]).filter(Boolean);
+      const sign = signs.filter((word, index) => word !== signs[index - 1]).join(" ");
       const touchesBefore = offset > 0 && /\S/.test(whole[offset - 1]);
       const wantsAfter = match.endsWith(" ") || STARTS_WORD.test(whole.slice(offset + match.length));
 
