@@ -150,7 +150,7 @@
         },
         "maxChars": {
           "label": "Longest reply",
-          "help": "Longer replies are cut to this many characters. Text \"more\" for the rest. The default is 459."
+          "help": "Longer replies are cut to this many characters. Text \"more\" for the rest. The default is 456."
         }
       }
     }

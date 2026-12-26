@@ -1,4 +1,4 @@
-export const DEFAULT_MAX_CHARS = 459;
+export const DEFAULT_MAX_CHARS = 456;
 
 const MORE = '... (reply "more")';
 

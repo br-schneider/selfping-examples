@@ -24,7 +24,7 @@ If you already set `SELFPING_API_KEY` where the gateway runs, you can skip the k
 ## Good to know
 
 - **Each answer uses one text from your plan.** Reading your texts is free. Slash commands such as `/status` get an answer too, so they also use one.
-- **Long answers are cut at 459 characters**, about three standard text messages. Text "more" and the agent carries on.
+- **Long answers are cut at 456 characters**, about three standard text messages. Text "more" and the agent carries on.
 - **The first text can take up to 30 seconds to reach your agent.** While you are texting, it checks every 5 seconds.
 - **Every text you send to SelfPing goes to the agent**, including replies to alerts from your other scripts. Turn off any other SelfPing listener that acts on the same replies.
 - **Don't text the word STOP on its own.** Your carrier reads it as unsubscribing from all SelfPing texts. Use `/stop` to interrupt the agent. If it happens, text START.
@@ -41,7 +41,7 @@ These go under `channels.selfping` in your OpenClaw config.
 | Setting | Default | What it does |
 | --- | --- | --- |
 | `apiKey` | `SELFPING_API_KEY` | Your SelfPing key |
-| `maxChars` | `459` | Longest reply, from 60 to 1600 characters |
+| `maxChars` | `456` | Longest reply, from 60 to 1600 characters |
 | `enabled` | `true` | Turns the channel on or off |
 
 ## If texts don't arrive
