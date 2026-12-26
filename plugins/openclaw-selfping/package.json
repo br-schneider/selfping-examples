@@ -1,0 +1,96 @@
+{
+  "name": "openclaw-selfping",
+  "version": "1.0.0",
+  "description": "Text back and forth with your OpenClaw agent. One API key, no phone number to rent and no public webhook.",
+  "keywords": [
+    "openclaw",
+    "openclaw-plugin",
+    "channel",
+    "sms",
+    "text",
+    "two-way",
+    "agent",
+    "selfping"
+  ],
+  "homepage": "https://www.selfping.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/br-schneider/selfping-examples.git",
+    "directory": "plugins/openclaw-selfping"
+  },
+  "bugs": {
+    "url": "https://www.selfping.com/contact"
+  },
+  "author": "Brett Schneider (https://www.selfping.com)",
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "index.js",
+    "setup-entry.js",
+    "secret-contract-api.js",
+    "src/*.js",
+    "!src/*.test.js",
+    "openclaw.plugin.json",
+    "assets/icon.png",
+    "README.md",
+    "LICENSE"
+  ],
+  "peerDependencies": {
+    "openclaw": ">=2026.12.21"
+  },
+  "peerDependenciesMeta": {
+    "openclaw": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "openclaw": {
+    "extensions": [
+      "./index.js"
+    ],
+    "setupEntry": "./setup-entry.js",
+    "channel": {
+      "id": "selfping",
+      "label": "SelfPing",
+      "selectionLabel": "SelfPing (text messages)",
+      "detailLabel": "SelfPing text messages",
+      "docsPath": "/channels/selfping",
+      "docsLabel": "selfping",
+      "blurb": "Text your agent from your own phone with one API key.",
+      "order": 89,
+      "setup": {
+        "fields": [
+          {
+            "key": "apiKey",
+            "kind": "string",
+            "sensitive": true,
+            "cli": {
+              "flags": "--api-key <key>",
+              "description": "SelfPing API key"
+            }
+          }
+        ]
+      },
+      "configuredState": {
+        "env": {
+          "allOf": [
+            "SELFPING_API_KEY"
+          ]
+        }
+      }
+    },
+    "compat": {
+      "pluginApi": ">=2026.12.21"
+    },
+    "build": {
+      "openclawVersion": "2026.12.21"
+    },
+    "install": {
+      "clawhubSpec": "clawhub:openclaw-selfping",
+      "defaultChoice": "clawhub",
+      "minHostVersion": ">=2026.12.21"
+    }
+  }
+}
