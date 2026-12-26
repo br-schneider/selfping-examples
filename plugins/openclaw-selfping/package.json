@@ -1,6 +1,6 @@
 {
   "name": "openclaw-selfping",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Text back and forth with your OpenClaw agent. One API key, no phone number to rent and no public webhook.",
   "keywords": [
     "openclaw",
@@ -88,7 +88,7 @@
       "openclawVersion": "2026.12.21"
     },
     "install": {
-      "clawhubSpec": "clawhub:openclaw-selfping",
+      "clawhubSpec": "clawhub:@br-schneider/openclaw-selfping",
       "defaultChoice": "clawhub",
       "minHostVersion": ">=2026.12.21"
     }

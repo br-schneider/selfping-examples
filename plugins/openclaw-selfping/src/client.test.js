@@ -26,7 +26,7 @@ test("sends one text with the key and the plugin's own name", async () => {
   assert.equal(url, "https://www.selfping.com/api/sms");
   assert.deepEqual(JSON.parse(init.body), { message: "hi" });
   assert.equal(init.headers.Authorization, "Bearer sp_test");
-  assert.equal(init.headers["User-Agent"], "selfping-openclaw/1.0.0");
+  assert.equal(init.headers["User-Agent"], "selfping-openclaw/1.0.1");
   assert.equal(init.headers["X-SelfPing-Operation"], "send");
 });
 

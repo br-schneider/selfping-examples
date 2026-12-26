@@ -1,6 +1,6 @@
 const ORIGIN = "https://www.selfping.com";
 const TIMEOUT_MS = 15000;
-const USER_AGENT = "selfping-openclaw/1.0.0";
+const USER_AGENT = "selfping-openclaw/1.0.1";
 const UNREACHABLE = new Set([
   "ECONNREFUSED",
   "ENOTFOUND",
