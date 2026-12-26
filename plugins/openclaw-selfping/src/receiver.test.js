@@ -39,6 +39,7 @@ function run(pages, { saved, failingSaves = 0, polls = pages.length } = {}) {
     activity: createActivity(() => clock),
     signal: stop.signal,
     now: () => clock,
+    clock: () => clock,
     sleep: async (ms) => { waits.push(ms);
 
     clock += ms; },

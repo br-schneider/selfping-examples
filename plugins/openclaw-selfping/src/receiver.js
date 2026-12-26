@@ -1,3 +1,5 @@
+import { pause } from "./pause.js";
+
 const PAGE_SIZE = 20;
 const TICK_MS = 5000;
 const IDLE_MS = 30000;
@@ -5,30 +7,12 @@ const CHATTING_MS = 5 * 60 * 1000;
 const MAX_BACKOFF_MS = 5 * 60 * 1000;
 const STALE_MS = 24 * 60 * 60 * 1000;
 
-function pause(ms, signal) {
-  return new Promise((resolve) => {
-    if (signal.aborted) return resolve();
-
-    const timer = setTimeout(done, ms);
-
-    function done() {
-      clearTimeout(timer);
-
-      signal.removeEventListener("abort", done);
-
-      resolve();
-    }
-
-    signal.addEventListener("abort", done, { once: true });
-  });
-}
-
-export function createActivity(now = Date.now) {
+export function createActivity(clock = () => performance.now()) {
   let last = -Infinity;
 
   return {
-    touch: () => { last = now(); },
-    pollEvery: () => (now() - last < CHATTING_MS ? TICK_MS : IDLE_MS),
+    touch: () => { last = clock(); },
+    pollEvery: () => (clock() - last < CHATTING_MS ? TICK_MS : IDLE_MS),
   };
 }
 
@@ -42,6 +26,7 @@ export async function receive({
   onHealthy = () => {},
   onTrouble = () => {},
   now = Date.now,
+  clock = () => performance.now(),
   sleep = pause,
 }) {
   let cursor = await cursors.load();
@@ -96,10 +81,10 @@ export async function receive({
 
     onHealthy();
 
-    const checkedAt = now();
+    const checkedAt = clock();
 
     do {
       await sleep(TICK_MS, signal);
-    } while (!signal.aborted && now() - checkedAt < activity.pollEvery());
+    } while (!signal.aborted && clock() - checkedAt < activity.pollEvery());
   }
 }

@@ -8,7 +8,7 @@ function readAccount(cfg, mode) {
   const config = section(cfg);
 
   const key = resolveSecretInputString({
-    value: config.apiKey ?? process.env.SELFPING_API_KEY,
+    value: config.apiKey || process.env.SELFPING_API_KEY,
     path: `channels.${CHANNEL}.apiKey`,
     mode,
   });
@@ -31,7 +31,7 @@ export const resolveAccount = (cfg) => readAccount(cfg, "strict").account;
 export const isConfigured = (account) => Boolean(account.apiKey);
 
 export function listAccountIds(cfg) {
-  return hasConfiguredSecretInput(section(cfg).apiKey ?? process.env.SELFPING_API_KEY) ? [ACCOUNT] : [];
+  return hasConfiguredSecretInput(section(cfg).apiKey || process.env.SELFPING_API_KEY) ? [ACCOUNT] : [];
 }
 
 export function inspectAccount(cfg) {

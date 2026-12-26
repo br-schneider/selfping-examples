@@ -1,13 +1,20 @@
 const ORIGIN = "https://www.selfping.com";
 const TIMEOUT_MS = 15000;
 const USER_AGENT = "selfping-openclaw/1.0.0";
-const UNREACHABLE = new Set(["ECONNREFUSED", "ENOTFOUND", "EAI_AGAIN"]);
+const UNREACHABLE = new Set([
+  "ECONNREFUSED",
+  "ENOTFOUND",
+  "EAI_AGAIN",
+  "ENETUNREACH",
+  "EHOSTUNREACH",
+  "UND_ERR_CONNECT_TIMEOUT",
+]);
 const TYPEABLE = /^[\x21-\x7e]+$/;
 const DEAD_KEY = new Set(["missing_key", "invalid_key", "no_phone"]);
 
 export class SelfPingError extends Error {
-  constructor(message, { status = 0, code = null, retryAfter = null, cause } = {}) {
-    super(message, cause === undefined ? undefined : { cause });
+  constructor(message, { status = 0, code = null, retryAfter = null } = {}) {
+    super(message);
 
     this.name = "SelfPingError";
     this.status = status;
@@ -61,7 +68,7 @@ export function createClient({ apiKey, fetch: request = globalThis.fetch }) {
     } catch (cause) {
       const code = UNREACHABLE.has(cause?.cause?.code) ? "unreachable" : timeout.aborted ? "timeout" : "network_error";
 
-      throw new SelfPingError(`Could not get an answer from SelfPing (${code}).`, { code, cause });
+      throw new SelfPingError(`Could not get an answer from SelfPing (${code}).`, { code });
     }
 
     if (!response.ok) {

@@ -26,7 +26,7 @@ If `SELFPING_API_KEY` is already set where the gateway runs, use `openclaw confi
 ## Good to know
 
 - **Each answer uses one text from your plan.** Reading your texts is free. Slash commands such as `/status` get an answer too, so they also use one.
-- **Long answers are cut at 456 characters**, about three standard text messages. Text "more" and the agent carries on. Emoji are removed, and answers in alphabets such as Chinese or Arabic are cut sooner, because they take more room.
+- **Long answers are cut at 456 characters**, about three standard text messages. Text "more" and the agent carries on. Emoji in long answers are removed or spelled out, and answers in alphabets such as Chinese or Arabic are cut sooner, because they take more room.
 - **The first text can take up to 30 seconds to reach your agent.** While you are texting, it checks every 5 seconds.
 - **Every text you send to SelfPing goes to the agent**, including replies to alerts from your other scripts. Turn off any other SelfPing listener that acts on the same replies.
 - **Don't text STOP, CANCEL, END, QUIT or UNSUBSCRIBE on its own.** Words like these can unsubscribe you from all SelfPing texts. Use `/stop` to interrupt the agent. If it happens, text START.

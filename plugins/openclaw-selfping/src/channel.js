@@ -21,6 +21,7 @@ import {
   resolveAccount,
   saveApiKey,
 } from "./account.js";
+import { sendAnswer } from "./answer.js";
 import { createClient } from "./client.js";
 import { configSchema } from "./config-schema.js";
 import { ACCOUNT, CHANNEL, OWNER } from "./ids.js";
@@ -121,7 +122,12 @@ async function startAccount({ cfg, account, channelRuntime, abortSignal, log, se
         reply,
         receivedAt: Date.parse(reply.receivedAt),
         turnAdoptionLifecycle,
-        sendText: (text) => sendText({ cfg, to: OWNER, text }),
+        sendText: (text) =>
+          sendAnswer({
+            send: () => sendText({ cfg, to: OWNER, text }),
+            giveUp: (error) => notSent(error.message, error.cause),
+            signal: abortSignal,
+          }),
         log,
       }),
     log,

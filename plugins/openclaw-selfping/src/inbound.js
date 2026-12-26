@@ -90,9 +90,10 @@ export async function dispatchReply({ cfg, channelRuntime, reply, receivedAt, tu
         }),
         replyOptions: { disableBlockStreaming: true, suppressToolProgressMessages: true },
         delivery: {
-          durable: () => ({ to: OWNER }),
           deliver: async ({ text }) => {
             if (!text) return { visibleReplySent: false };
+
+            await turnAdoptionLifecycle?.onAdopted?.();
 
             await sendText(text);
 
