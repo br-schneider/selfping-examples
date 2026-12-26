@@ -10,7 +10,7 @@ Texts only go to the phone that created the key, and only that phone can text yo
 2. Install the plugin and add your key:
 
    ```bash
-   openclaw plugins install openclaw-selfping
+   openclaw plugins install @br-schneider/openclaw-selfping
    openclaw channels add --channel selfping --api-key <key>
    openclaw gateway restart
    ```
