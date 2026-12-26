@@ -30,7 +30,7 @@ If `SELFPING_API_KEY` is already set where the gateway runs, use `openclaw confi
 - **The first text can take up to 30 seconds to reach your agent.** While you are texting, it checks every 5 seconds.
 - **Every text you send to SelfPing goes to the agent**, including replies to alerts from your other scripts. Turn off any other SelfPing listener that acts on the same replies.
 - **Don't text STOP, CANCEL, END, QUIT or UNSUBSCRIBE on its own.** Words like these can unsubscribe you from all SelfPing texts. Use `/stop` to interrupt the agent. If it happens, text START.
-- If OpenClaw was off, it picks up texts from the last 24 hours when it starts.
+- If OpenClaw was off, it picks up texts from the last 24 hours when it starts. If it stops while sending an answer, that answer can be lost, so ask again.
 
 ## Before you give it powerful tools
 

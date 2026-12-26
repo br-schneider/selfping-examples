@@ -295,7 +295,10 @@ export const selfpingPlugin = createChatChannelPlugin({
     },
     message: defineChannelMessageAdapter({
       id: CHANNEL,
-      durableFinal: { capabilities: { text: true, messageSendingHooks: true } },
+      durableFinal: {
+        capabilities: { text: true, messageSendingHooks: true, reconcileUnknownSend: true },
+        reconcileUnknownSend: async () => ({ status: "unresolved", retryable: true }),
+      },
       send: { text: sendText },
     }),
   },
