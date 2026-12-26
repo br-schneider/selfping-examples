@@ -1,0 +1,158 @@
+{
+  "id": "selfping",
+  "name": "SelfPing",
+  "description": "Text back and forth with your OpenClaw agent from your own phone. One API key, no phone number to rent and no public webhook.",
+  "categories": [
+    "channels"
+  ],
+  "homepage": "https://www.selfping.com",
+  "privacyPolicyUrl": "https://www.selfping.com/privacy",
+  "termsOfServiceUrl": "https://www.selfping.com/terms",
+  "recommendedPrompts": [
+    "Text me when this finishes.",
+    "Text me a short summary of my day every morning at 8."
+  ],
+  "activation": {
+    "onStartup": false
+  },
+  "channels": [
+    "selfping"
+  ],
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  },
+  "channelConfigs": {
+    "selfping": {
+      "label": "SelfPing",
+      "description": "Text messages between you and your agent.",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "apiKey": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "source",
+                      "provider",
+                      "id"
+                    ],
+                    "properties": {
+                      "source": {
+                        "type": "string",
+                        "const": "env"
+                      },
+                      "provider": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                      },
+                      "id": {
+                        "type": "string",
+                        "pattern": "^[A-Z][A-Z0-9_]{0,127}$"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "source",
+                      "provider",
+                      "id"
+                    ],
+                    "properties": {
+                      "source": {
+                        "type": "string",
+                        "const": "store"
+                      },
+                      "provider": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                      },
+                      "id": {
+                        "type": "string",
+                        "pattern": "^[A-Z][A-Z0-9_]{0,127}$"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "source",
+                      "provider",
+                      "id"
+                    ],
+                    "properties": {
+                      "source": {
+                        "type": "string",
+                        "const": "file"
+                      },
+                      "provider": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                      },
+                      "id": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "source",
+                      "provider",
+                      "id"
+                    ],
+                    "properties": {
+                      "source": {
+                        "type": "string",
+                        "const": "exec"
+                      },
+                      "provider": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                      },
+                      "id": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "maxChars": {
+            "type": "integer",
+            "minimum": 60,
+            "maximum": 1600
+          }
+        }
+      },
+      "uiHints": {
+        "apiKey": {
+          "label": "API key",
+          "help": "From selfping.com/dashboard. Leave it empty to use SELFPING_API_KEY.",
+          "sensitive": true
+        },
+        "maxChars": {
+          "label": "Longest reply",
+          "help": "Longer replies are cut to this many characters. Text \"more\" for the rest. The default is 459."
+        }
+      }
+    }
+  }
+}

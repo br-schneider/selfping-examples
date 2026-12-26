@@ -10,6 +10,10 @@ The previews run offline without extra packages, an API key or credits.
 
 See [Claude Code setup](plugins/selfping/README.md) for the terminal command and a connection check that uses no credits.
 
+## Text your OpenClaw agent
+
+The [OpenClaw plugin](plugins/openclaw-selfping/README.md) lets you text your agent from your phone and get its answer as a text. It needs one SelfPing key, with no number to rent and no public webhook.
+
 ## Get a daily reminder until you reply DONE
 
 Preview the same reminders in Python 3.10+ or Node.js 22+.
@@ -112,7 +116,7 @@ npm test
 python3 -m unittest discover -s tests -p 'test_*.py'
 ```
 
-Tests use fixtures and mocked HTTP. They send no texts. [API and complete integration reference](https://www.selfping.com/llms-full.txt).
+Tests use fixtures and mocked HTTP, including the OpenClaw plugin's. They send no texts. [API and complete integration reference](https://www.selfping.com/llms-full.txt).
 
 ## License
 
