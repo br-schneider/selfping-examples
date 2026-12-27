@@ -29,6 +29,26 @@ For real reminders, choose one script. Install its package with `python3 -m pip 
 
 [Schedule a single daily run](https://www.selfping.com/recipes/repeat-reminders) on a machine that stays on. Replies take effect on the next run. Keep the local `examples/reminders.json` file between runs and prevent overlap. Both versions use that file, so stick to one. Each attempt is saved before sending to avoid a duplicate if a request times out.
 
+## Offer optional texts in a CLI or self-hosted tool
+
+Someone running a private copy can get a text when a job fails. Each person uses their own key and balance. The key can also read private replies. Keep it on a machine the owner trusts. Never collect keys from customers of a hosted app.
+
+Use [TypeScript](examples/alerts.ts) with `npm install selfping@^1.6.0` or [Python](examples/alerts.py) with `python3 -m pip install "selfping>=1.3,<2"`. Import the helper in your job. Call `checkAlerts()` or `check_alerts()` only when the owner checks setup. It checks the balance without sending a text or reading replies.
+
+After saving a failure, call `await notify("Backup failed. Check the disk.")` in Node or `notify("Backup failed. Check the disk.")` in Python. Run that once per incident. Show the result separately from the job status. An accepted send can still fail to arrive. An unconfirmed send might have reached the phone, so don't retry it automatically.
+
+### Copy into your README
+
+```markdown
+### Optional text alerts
+
+[Get a free SelfPing key](https://www.selfping.com/login?utm_source=integration_readme&utm_medium=referral&utm_campaign=optional_alerts&setup=code)
+and set SELFPING_API_KEY privately where you run this tool.
+Only use a machine you trust. The key can also read your SelfPing replies.
+Set SELFPING_ALERTS=1 to enable texts to your own phone.
+Each send uses one of your texts. Remove SELFPING_ALERTS to turn them off.
+```
+
 ## Try an app notification
 
 Use Node.js 22 or newer:
@@ -110,6 +130,8 @@ The owner can start a conversation from the verified phone. In an active session
 For continuous receiving, follow the [receiving guide](https://www.selfping.com/docs#receive). Run `npx selfping listen --json` alongside a local app on an awake machine, or have the owner verify a webhook for a hosted app if available. MCP alone cannot wake a stopped agent. Get permission before forwarding messages or sending test texts. Keep the key and signing secret out of chat.
 
 ## Check the examples
+
+Use Node.js 24 and Python 3.10 or newer for the test suite.
 
 ```bash
 npm test
