@@ -16,7 +16,7 @@ To install from Claude Code instead, run this inside Claude Code and enter your 
 
 ## Check the connection
 
-Open the MCP tools list and look for `send_ping` and `get_replies`. In Claude Code, run `/mcp`. Checking the list uses no credits.
+Ask your agent to run `check_setup`. It checks your key and balance without sending a text or using a credit.
 
 ## Receive texts
 
