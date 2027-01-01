@@ -1,6 +1,6 @@
 # SelfPing examples
 
-Send an SMS to your own verified phone when an app, script, or AI agent needs you. SelfPing has one send endpoint, one key, and no recipient field. Your key can only text the phone that created it.
+Send an SMS to your own verified phone when an app, script, or AI agent needs you. SelfPing has one key and no recipient field. These examples only text the phone that created your key.
 
 The previews run offline without extra packages, an API key or credits.
 
