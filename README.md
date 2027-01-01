@@ -121,7 +121,7 @@ This observes failures in that Actions job, not a separate hosting provider's Gi
 
 Follow the [agent setup guide](https://www.selfping.com/agents) for Claude Code, Cursor, Codex, or another remote MCP client. `examples/mcp.json` shows the connection shape with a placeholder key.
 
-The remote server exposes `send_ping` and `get_replies`. Tool discovery is public; tool use requires your bearer key. A user can reply to a question by SMS, and the agent can fetch it with `get_replies({since})`. Reading replies costs no credits. Replies are account-scoped, kept until you request deletion, and reads return up to 20 oldest-first rows. Reading does not mark them as read. Avoid overlapping questions and do not guess which task an ambiguous reply belongs to.
+The remote server exposes `check_setup`, `send_ping`, `get_replies` and `get_reply_image`. Tool discovery is public; tool use requires your bearer key. A user can reply to a question by SMS, and the agent can fetch it with `get_replies({since})`. Reading replies costs no credits. Replies are account-scoped, kept until you request deletion, and reads return up to 20 oldest-first rows. Reading does not mark them as read. Avoid overlapping questions and do not guess which task an ambiguous reply belongs to.
 
 ### Let the owner text first
 
